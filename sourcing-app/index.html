@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeScope | Opportunity Finder</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./">TradeScope</a><span>US sourcing research</span><span class="demo" id="data-mode">Sample data</span></header>
+<main>
+<section id="finder">
+<div class="intro"><h1>Opportunity Finder</h1><p>Compare US marketplace signals and estimate unit economics before sourcing.</p></div>
+<div class="data-links"><a href="/">Sample data</a> · <a href="/?data=imported">Imported reports</a></div>
+<p id="data-notice" class="notice">Demo workspace. Trends, forecasts and supplier candidates are illustrative. No live marketplace feeds or verified listings are connected.</p>
+<form id="filters" aria-label="Opportunity filters">
+<label>Product <input name="query" placeholder="Search products"></label>
+<label>Category <select name="category"><option value="">All categories</option><option>Pet products</option><option>Toys</option></select></label>
+<label>Marketplace <select name="market"><option value="">All marketplaces</option><option>Amazon</option><option>TikTok Shop</option><option>Walmart</option><option>eBay</option></select></label>
+<label>Max packed weight <input type="number" min="0" name="weight" placeholder="Grams"></label>
+<label>Min. margin <input type="number" name="margin" placeholder="%"></label>
+<div class="checks"><label><input type="checkbox" name="nonfood"> Non-food only</label><label><input type="checkbox" name="easy"> Easy to ship</label></div>
+<button type="reset">Clear filters</button>
+</form>
+<div class="results"><h2>Marketplace signals</h2><div class="result-actions"><span id="count" aria-live="polite"></span><button id="export" type="button">Export Excel (.xlsx)</button></div></div>
+<div class="table-wrap" tabindex="0" aria-label="Marketplace signal results"><table>
+<thead><tr><th>Product</th><th>Marketplace</th><th>Trend</th><th>Signal source / date</th><th>Est. competition</th><th>Shipping</th><th>Est. landed</th><th>Est. margin</th><th>Confidence</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<nav id="pagination" aria-label="Marketplace signals pagination">
+<label class="page-size">Rows per page <input id="page-size" type="number" min="1" step="1" value="20" required aria-describedby="page-size-error"></label><span id="page-size-error" role="status"></span>
+<button id="previous" type="button">Previous</button><span id="page" aria-live="polite"></span><button id="next" type="button">Next</button>
+</nav>
+<p class="footnote" id="trend-note">Trend changes illustrate a 7-day period versus the prior 7 days. Marketplace metrics measure different behaviors. Costs are per unit in USD.</p>
+</section>
+<section id="detail" hidden></section>
+</main>
+</body>
+</html>
